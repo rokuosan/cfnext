@@ -1,11 +1,17 @@
 import { Article } from "@/types";
 import { getCloudflareContext } from "@opennextjs/cloudflare";
 import { Hono } from "hono";
+import { auth } from "../auth/[...nextauth]/auth";
 
 const app = new Hono().basePath("/api")
   .get("/", (c) => c.text("API Route /"))
   .get("/hello", (c) => c.text("API Route /hello"))
   .get("/hello/:name", (c) => c.text(`API Route /hello/${c.req.param("name")}`))
+
+  .get("/protected/hello", async (c) => {
+    const session = await auth()
+    return c.json(session)
+  })
 
   .get("/articles", async (c) => {
     const ctx = getCloudflareContext();
