@@ -1,7 +1,6 @@
 import { Article } from "@/types";
 import { getCloudflareContext } from "@opennextjs/cloudflare";
 import { Hono } from "hono";
-import { hc } from "hono/client";
 
 const app = new Hono().basePath("/api")
   .get("/", (c) => c.text("API Route /"))
@@ -28,5 +27,3 @@ export const PUT = app.fetch;
 export const DELETE = app.fetch;
 
 export type HonoAppType = typeof app;
-
-export const apiClient = hc<HonoAppType>("/");

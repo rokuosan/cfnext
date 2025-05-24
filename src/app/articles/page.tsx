@@ -2,7 +2,7 @@
 
 import { Article } from "@/types";
 import { useEffect, useState } from "react";
-import { apiClient } from "../api/[[...route]]/route";
+import { apiClient } from "../api/[[...route]]/client";
 
 export default function ArticlesPage() {
   const [articles, setArticles] = useState<Article[]>([]);
