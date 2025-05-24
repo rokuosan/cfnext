@@ -1,27 +1,8 @@
 import { Article } from "@/types";
 import { getCloudflareContext } from "@opennextjs/cloudflare";
 import { Hono } from "hono";
-import { authHandler, initAuthConfig, verifyAuth } from "@hono/auth-js";
-import GitHub from "@auth/core/providers/github";
 
 const app = new Hono().basePath("/api")
-  .use('*', initAuthConfig(() => ({
-      secret: process.env.AUTH_SECRET,
-      providers: [
-        GitHub({
-          clientId: process.env.GITHUB_ID,
-          clientSecret: process.env.GITHUB_SECRET,
-        }),
-      ],
-      basePath: "/api/auth",
-    }))
-  )
-  .use('/auth/*', authHandler())
-  .use('/protected/*', verifyAuth())
-  .get('/protected/hello', async (c) => {
-    const auth = c.get('authUser');
-    return c.json(auth)
-  })
   .get("/", (c) => c.text("API Route /"))
   .get("/hello", (c) => c.text("API Route /hello"))
   .get("/hello/:name", (c) => c.text(`API Route /hello/${c.req.param("name")}`))
