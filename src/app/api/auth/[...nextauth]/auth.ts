@@ -17,6 +17,7 @@ export const { handlers, signIn, signOut, auth } = NextAuth({
     }),
   ],
   debug: true,
+  trustHost: true,
   callbacks: {
     jwt({ token }) {
       return token
