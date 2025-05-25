@@ -3,4 +3,5 @@ export interface Article {
   title: string;
   content: string;
   created_at: string;
+  author_name?: string;
 }

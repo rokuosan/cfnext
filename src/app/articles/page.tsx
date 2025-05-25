@@ -34,6 +34,7 @@ export default function ArticlesPage() {
           <div className="text-lg font-semibold mb-2">{article.title}</div>
           <div className="text-sm text-gray-400">{article.content}</div>
           <div className="text-sm text-gray-400">{article.created_at}</div>
+          <div className="text-sm text-gray-400">Author ID: {article.author_name}</div>
         </div>
       ))}
     </div>

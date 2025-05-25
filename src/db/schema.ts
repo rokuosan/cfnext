@@ -58,31 +58,9 @@ export const verificationTokens = sqliteTable(
   ])
 )
 
-export const authenticators = sqliteTable(
-  "authenticator",
-  {
-    credentialID: text("credentialID").notNull().unique(),
-    userId: text("userId")
-      .notNull()
-      .references(() => users.id, { onDelete: "cascade" }),
-    providerAccountId: text("providerAccountId").notNull(),
-    credentialPublicKey: text("credentialPublicKey").notNull(),
-    counter: integer("counter").notNull(),
-    credentialDeviceType: text("credentialDeviceType").notNull(),
-    credentialBackedUp: integer("credentialBackedUp", {
-      mode: "boolean",
-    }).notNull(),
-    transports: text("transports"),
-  },
-  (authenticator) => ([
-    primaryKey({
-      columns: [authenticator.userId, authenticator.credentialID],
-    }),
-  ])
-)
-
 export const articles = sqliteTable("articles", {
   id: integer("id").primaryKey({ autoIncrement: true }),
+  userId: text("userId"),
   title: text("title").notNull(),
   content: text("content").notNull(),
   createdAt: text("createdAt").notNull().default(sql`CURRENT_TIMESTAMP`),

@@ -3,8 +3,9 @@ import { Hono } from "hono";
 import { getNextAuth } from "../../../auth/auth";
 import { getDrizzleDB } from "@/db/client";
 import { Article } from "@/types";
-import { articles } from "@/db/schema";
+import { articles, users } from "@/db/schema";
 import { NextRequest } from "next/server";
+import { eq } from "drizzle-orm";
 
 type AppVariables = {
   db: ReturnType<typeof getDrizzleDB>;
@@ -50,20 +51,35 @@ const app = new Hono<AppEnv>().basePath("/api")
   .get("/articles", async (c) => {
     const db = c.var.db;
     const result = await db.query.articles.findMany();
+    const user = await db.select().from(users).where(eq(users.id, result[0]?.userId?? ''));
+    console.log(result);
     const data = result.map((it) => ({
       id: it.id,
       title: it.title,
       content: it.content,
       created_at: `${it.createdAt}`,
+      author_name: it.userId ? user[0].name : "Unknown",
     } as Article));
     console.log(data);
     return c.json(data);
   })
   .post("/articles", async (c) => {
-    const { title, content } = await c.req.json();
+    const { auth } = c.var.auth;
+    const session = await auth();
+    if (!session?.user?.id) {
+      return c.json({ error: "Unauthorized" }, 401);
+    }
+
+    const body = await c.req.formData();
+
     const db = c.var.db;
-    const result = await db.insert(articles).values({ title, content }).returning();
-    return c.json(result);
+    const result = await db.insert(articles).values({
+      title: body.get("title") as string,
+      content: body.get("content") as string,
+      userId: session.user.id,
+    }).returning();
+
+    return c.json(result[0]);
   });
 
 export const GET = app.fetch;

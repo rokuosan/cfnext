@@ -22,6 +22,13 @@
       "when": 1748159674050,
       "tag": "0002_fix-article-datetime",
       "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "6",
+      "when": 1748167701320,
+      "tag": "0003_add-userid-to-article",
+      "breakpoints": true
     }
   ]
 }
