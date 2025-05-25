@@ -33,7 +33,8 @@
 		{
 			"binding": "DB",
 			"database_name": "cfnext",
-			"database_id": "90bb60a1-7605-4248-b26e-99573d626a7c"
+			"database_id": "90bb60a1-7605-4248-b26e-99573d626a7c",
+			"migrations_dir": "drizzle"
 		}
 	]
 	/**
