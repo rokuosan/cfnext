@@ -2,6 +2,7 @@ import { getCloudflareContext } from "@opennextjs/cloudflare";
 import { Hono } from "hono";
 import { getNextAuth } from "../../../auth/auth";
 import { getDrizzleDB } from "@/db/client";
+import { Article } from "@/types";
 import { articles } from "@/db/schema";
 import { NextRequest } from "next/server";
 
@@ -49,7 +50,14 @@ const app = new Hono<AppEnv>().basePath("/api")
   .get("/articles", async (c) => {
     const db = c.var.db;
     const result = await db.query.articles.findMany();
-    return c.json(result);
+    const data = result.map((it) => ({
+      id: it.id,
+      title: it.title,
+      content: it.content,
+      created_at: `${it.createdAt}`,
+    } as Article));
+    console.log(data);
+    return c.json(data);
   })
   .post("/articles", async (c) => {
     const { title, content } = await c.req.json();

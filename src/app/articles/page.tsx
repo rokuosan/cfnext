@@ -14,7 +14,7 @@ export default function ArticlesPage() {
       try {
         const res = await apiClient.api.articles.$get();
         const data = await res.json();
-        setArticles(data as Article[]);
+        setArticles(data);
       } catch (e) {
         setError(e instanceof Error ? e.message : 'An unknown error occurred');
       } finally {
@@ -33,6 +33,7 @@ export default function ArticlesPage() {
         <div key={article.id} className="border border-gray-700 p-3 mb-3 rounded text-gray-200 bg-gray-800">
           <div className="text-lg font-semibold mb-2">{article.title}</div>
           <div className="text-sm text-gray-400">{article.content}</div>
+          <div className="text-sm text-gray-400">{article.created_at}</div>
         </div>
       ))}
     </div>

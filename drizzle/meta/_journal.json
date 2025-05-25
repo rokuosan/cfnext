@@ -15,6 +15,13 @@
       "when": 1748153226513,
       "tag": "0001_add-authjs",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "6",
+      "when": 1748159674050,
+      "tag": "0002_fix-article-datetime",
+      "breakpoints": true
     }
   ]
 }
