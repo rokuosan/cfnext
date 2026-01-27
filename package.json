@@ -16,7 +16,7 @@
 		"@auth/drizzle-adapter": "^1.9.1",
 		"@opennextjs/cloudflare": "^1.0.4",
 		"drizzle-orm": "^0.43.1",
-		"hono": "^4.7.10",
+		"hono": "^4.11.7",
 		"next": "15.3.2",
 		"next-auth": "^5.0.0-beta.28",
 		"react": "^19.0.0",
