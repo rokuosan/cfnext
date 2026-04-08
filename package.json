@@ -15,7 +15,7 @@
 	"dependencies": {
 		"@auth/drizzle-adapter": "^1.9.1",
 		"@opennextjs/cloudflare": "^1.0.4",
-		"drizzle-orm": "^0.43.1",
+		"drizzle-orm": "^0.45.2",
 		"hono": "^4.7.10",
 		"next": "15.3.2",
 		"next-auth": "^5.0.0-beta.28",
